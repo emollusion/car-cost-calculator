@@ -6,276 +6,142 @@
 <title>Bilkalkylator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
-:root {
-  --bg: #f7f6f3;
-  --surface: #ffffff;
-  --surface2: #f0efe9;
-  --border: rgba(0,0,0,0.09);
-  --border-med: rgba(0,0,0,0.15);
-  --text: #1a1918;
-  --text-2: #5a5854;
-  --text-3: #9a9790;
-  --accent-loan: #1a5fa8;
-  --accent-loan-bg: #e8f1fb;
-  --accent-loan-border: #b8d0ef;
-  --accent-cash: #0d7a57;
-  --accent-cash-bg: #e3f5ed;
-  --accent-cash-border: #9fd5be;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --font: 'DM Sans', system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141312;
-    --surface: #1e1d1b;
-    --surface2: #272523;
-    --border: rgba(255,255,255,0.09);
-    --border-med: rgba(255,255,255,0.15);
-    --text: #edecea;
-    --text-2: #a09d99;
-    --text-3: #635f5a;
-    --accent-loan: #5da0e8;
-    --accent-loan-bg: rgba(55,138,221,0.12);
-    --accent-loan-border: rgba(55,138,221,0.25);
-    --accent-cash: #3dc98a;
-    --accent-cash-bg: rgba(29,158,117,0.12);
-    --accent-cash-border: rgba(29,158,117,0.25);
-  }
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
-.page {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-/* Progress */
-.prog-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; }
-.prog-track { display: flex; gap: 4px; flex: 1; }
-.prog-seg { height: 2px; flex: 1; border-radius: 2px; background: var(--border-med); transition: background .3s; }
-.prog-seg.done { background: var(--text); }
-.prog-seg.cur { background: var(--text-2); }
-.prog-lbl { font-size: 11px; color: var(--text-3); white-space: nowrap; letter-spacing: .04em; }
-
-/* Steps */
-.step { display: none; animation: fadeUp .25s ease; }
-.step.on { display: block; }
-@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin-bottom: .5rem; }
-.step-title { font-size: clamp(20px, 4vw, 26px); font-weight: 500; color: var(--text); line-height: 1.2; margin-bottom: .6rem; }
-.step-sub { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-bottom: 1.75rem; max-width: 520px; }
-
-/* Choice grid */
-.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 1.25rem; }
-.choice {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: .9rem .75rem;
-  cursor: pointer;
-  text-align: center;
-  transition: border-color .15s, background .15s, transform .1s;
-  user-select: none;
-}
-.choice:hover { border-color: var(--border-med); background: var(--surface2); }
-.choice:active { transform: scale(.97); }
-.choice.on { border: 1.5px solid var(--text); background: var(--surface2); }
-.choice-icon { font-size: 22px; color: var(--text-2); margin-bottom: 6px; display: block; }
-.choice-lbl { font-size: 12px; font-weight: 500; color: var(--text); }
-.choice-sub { font-size: 10px; color: var(--text-3); margin-top: 2px; }
-
-/* Cards */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.25rem;
-  margin-bottom: .75rem;
-}
-.card-loan { border-left: 3px solid var(--accent-loan); }
-.card-cash { border-left: 3px solid var(--accent-cash); }
-
-/* Form */
-.fr { display: flex; flex-direction: column; gap: 5px; margin-bottom: .9rem; }
-.fr:last-child { margin-bottom: 0; }
-.fr label { font-size: 12px; color: var(--text-2); }
-.fr input, .fr select {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  font-size: 14px;
-  color: var(--text);
-  font-family: var(--font);
-  width: 100%;
-  transition: border-color .15s;
-  -webkit-appearance: none;
-}
-.fr input:focus, .fr select:focus { outline: none; border-color: var(--border-med); }
-.fh { font-size: 10px; color: var(--text-3); line-height: 1.45; }
-.fr select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; cursor: pointer; }
-
-/* Slider */
-.sl-row { display: flex; align-items: center; gap: 12px; }
-.sl-row input[type=range] {
-  flex: 1; -webkit-appearance: none; height: 4px;
-  background: var(--border-med); border-radius: 2px; cursor: pointer;
-}
-.sl-row input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--text); cursor: pointer; transition: transform .1s;
-}
-.sl-row input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-.sl-val { font-size: 14px; font-weight: 500; min-width: 80px; text-align: right; color: var(--text); }
-
-/* Expand */
-.expandable { display: none; margin-top: .6rem; }
-.expandable.on { display: block; }
-.expand-btn {
-  background: none; border: none; font-size: 12px; color: var(--text-3);
-  cursor: pointer; padding: 3px 0; display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--font);
-}
-.expand-btn:hover { color: var(--text-2); }
-
-/* Buttons */
-.btn-row { display: flex; gap: 8px; margin-top: 1.75rem; flex-wrap: wrap; align-items: center; }
-.btn-p {
-  background: var(--text); color: var(--bg); border: none;
-  border-radius: var(--radius-sm); padding: 10px 22px;
-  font-size: 13px; font-weight: 500; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font); transition: opacity .15s, transform .1s;
-}
-.btn-p:hover { opacity: .85; }
-.btn-p:active { transform: scale(.97); }
-.btn-s {
-  background: transparent; border: 1px solid var(--border-med);
-  border-radius: var(--radius-sm); padding: 10px 16px;
-  font-size: 13px; color: var(--text-2); cursor: pointer;
-  font-family: var(--font); display: inline-flex; align-items: center; gap: 5px;
-  transition: background .15s;
-}
-.btn-s:hover { background: var(--surface2); }
-.btn-ghost {
-  background: none; border: none; font-size: 12px; color: var(--text-3);
-  cursor: pointer; padding: 10px 4px; font-family: var(--font);
-}
-.btn-ghost:hover { color: var(--text-2); }
-.back-btn {
-  background: none; border: none; font-size: 12px; color: var(--text-3);
-  cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 4px;
-  margin-bottom: 1.5rem; font-family: var(--font);
-}
-.back-btn:hover { color: var(--text-2); }
-
-/* Pill */
-.pill { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
-.pl { background: var(--accent-loan-bg); color: var(--accent-loan); }
-.pc { background: var(--accent-cash-bg); color: var(--accent-cash); }
-
-/* Metric cards */
-.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-.mc { background: var(--surface2); border-radius: var(--radius-sm); padding: .75rem .9rem; }
-.ml { font-size: 11px; color: var(--text-2); margin-bottom: 3px; }
-.mv { font-size: 18px; font-weight: 500; color: var(--text); }
-.ms { font-size: 10px; color: var(--text-3); margin-top: 2px; }
-
-/* Headline result */
-.hl-box { border-radius: var(--radius); padding: 1.4rem 1.5rem; margin-bottom: 1.25rem; }
-.hl-loan { background: var(--accent-loan-bg); border: 1px solid var(--accent-loan-border); }
-.hl-cash { background: var(--accent-cash-bg); border: 1px solid var(--accent-cash-border); }
-.hl-eyebrow { font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
-.hl-num { font-size: clamp(22px,5vw,30px); font-weight: 500; color: var(--text); }
-.hl-sub { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-top: 5px; }
-.delta-p { color: var(--accent-cash); font-weight: 500; }
-.delta-n { color: #b03030; font-weight: 500; }
-
-/* Tabs */
-.tab-bar { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; overflow-x: auto; gap: 0; }
-.tab {
-  padding: 8px 14px; cursor: pointer; font-size: 13px; color: var(--text-2);
-  border: none; background: none; border-bottom: 2px solid transparent;
-  margin-bottom: -1px; white-space: nowrap; font-family: var(--font);
-  transition: color .15s;
-}
-.tab.on { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
-.tp { display: none; }
-.tp.on { display: block; }
-
-/* Table */
-.stitle {
-  font-size: 10px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
-  color: var(--text-3); padding: 9px 0 4px; border-bottom: 1px solid var(--border);
-  display: flex; gap: 4px;
-}
-.stitle-loan { color: var(--accent-loan); }
-.stitle-cash { color: var(--accent-cash); }
-.cr { display: flex; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; gap: 4px; }
-.cr:last-child { border-bottom: none; }
-.cl { color: var(--text-2); flex: 1; }
-.vpm { text-align: right; min-width: 50px; font-size: 11px; color: var(--text-3); }
-.vlo { text-align: right; min-width: 80px; color: var(--accent-loan); }
-.vca { text-align: right; min-width: 80px; color: var(--accent-cash); }
-.vsingle { text-align: right; min-width: 80px; color: var(--text); }
-.cr-lo { background: rgba(55,138,221,0.05); }
-.cr-ca { background: rgba(29,158,117,0.05); }
-.cr-tot { font-weight: 500; border-top: 1px solid var(--border-med) !important; padding-top: 8px; }
-.total-row { display: grid; grid-template-columns: 1fr 80px 80px; border-top: 1px solid var(--border-med); margin-top: 10px; padding-top: 8px; }
-
-/* Info box */
-.ibox {
-  background: var(--surface2); border-radius: var(--radius-sm);
-  padding: .9rem 1.1rem; font-size: 12px; color: var(--text-2);
-  line-height: 1.65; margin-top: .75rem;
-}
-.ibox b { color: var(--text); font-weight: 500; }
-
-/* Chart */
-.chw { position: relative; width: 100%; height: 230px; }
-.ann-bar { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--text-2); margin-bottom: .5rem; }
-.adot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 3px; vertical-align: middle; }
-
-/* Sell cards */
-.sell-card { border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 10px; }
-.sl-c { background: var(--accent-loan-bg); border: 1px solid var(--accent-loan-border); }
-.sc-c { background: var(--accent-cash-bg); border: 1px solid var(--accent-cash-border); }
-.sr-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
-.sk { color: var(--text-2); }
-.sv2 { font-weight: 500; color: var(--text); }
-.sdiv-l { border-top: 1px solid var(--accent-loan-border); margin: 7px 0 4px; }
-.sdiv-c { border-top: 1px solid var(--accent-cash-border); margin: 7px 0 4px; }
-
-/* Transport row */
-.tr-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.tr-row label { font-size: 12px; color: var(--text-2); flex: 1; }
-.tr-row input { width: 90px; flex-shrink: 0; }
-.seg-txt { font-size: 12px; color: var(--text-2); line-height: 1.6; margin-bottom: .75rem; }
-
-@media (max-width: 480px) {
-  .page { padding: 1.5rem 1rem 3rem; }
-  .step-title { font-size: 20px; }
-  .hl-num { font-size: 22px; }
-  .total-row { grid-template-columns: 1fr 72px 72px; }
-  .vlo, .vca, .vsingle { min-width: 72px; }
-  .vpm { min-width: 38px; }
-}
+:root{--bg:#f7f6f3;--sf:#fff;--sf2:#f0efe9;--sf3:#e8e7e0;--bd:rgba(0,0,0,.09);--bdm:rgba(0,0,0,.15);--bds:rgba(0,0,0,.25);--tx:#1a1918;--tx2:#5a5854;--tx3:#9a9790;--loan:#1a5fa8;--lbg:#e8f1fb;--lbd:#b8d0ef;--cash:#0d7a57;--cbg:#e3f5ed;--cbd:#9fd5be;--r:12px;--rs:8px;--f:'DM Sans',system-ui,sans-serif;}
+@media(prefers-color-scheme:dark){:root{--bg:#141312;--sf:#1e1d1b;--sf2:#272523;--sf3:#302e2b;--bd:rgba(255,255,255,.09);--bdm:rgba(255,255,255,.16);--bds:rgba(255,255,255,.28);--tx:#edecea;--tx2:#a09d99;--tx3:#635f5a;--loan:#5da0e8;--lbg:rgba(55,138,221,.13);--lbd:rgba(55,138,221,.28);--cash:#3dc98a;--cbg:rgba(29,158,117,.13);--cbd:rgba(29,158,117,.28);}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.page{max-width:700px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:1.75rem;flex-wrap:wrap;}
+.tbar-title{font-size:15px;font-weight:500;display:flex;align-items:center;gap:7px;}
+.tbar-r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;}
+.tb{background:transparent;border:1px solid var(--bdm);border-radius:var(--rs);padding:6px 13px;font-size:12px;color:var(--tx2);cursor:pointer;font-family:var(--f);display:inline-flex;align-items:center;gap:5px;transition:background .15s;}
+.tb:hover{background:var(--sf2);}
+.sc-bar{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;}
+.sc-chip{background:var(--sf);border:1px solid var(--bdm);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--tx2);cursor:pointer;font-family:var(--f);display:inline-flex;align-items:center;gap:5px;transition:border-color .15s;}
+.sc-chip.on{border-color:var(--tx);color:var(--tx);background:var(--sf2);font-weight:500;}
+.sc-del{font-size:15px;color:var(--tx3);line-height:1;margin-left:2px;}
+.sc-del:hover{color:var(--tx2);}
+.sc-add{background:none;border:1px dashed var(--bdm);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--tx3);cursor:pointer;font-family:var(--f);display:inline-flex;align-items:center;gap:4px;transition:border-color .15s;}
+.sc-add:hover{border-color:var(--bds);color:var(--tx2);}
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:2.5rem;}
+.prog-track{display:flex;gap:4px;flex:1;}
+.prog-seg{height:2px;flex:1;border-radius:2px;background:var(--bdm);transition:background .3s;}
+.prog-seg.done{background:var(--tx);}
+.prog-seg.cur{background:var(--tx2);}
+.prog-lbl{font-size:11px;color:var(--tx3);white-space:nowrap;letter-spacing:.04em;}
+.step{display:none;animation:fu .22s ease;}.step.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:.5rem;}
+.step-h{font-size:clamp(19px,4vw,25px);font-weight:500;line-height:1.25;margin-bottom:.55rem;}
+.step-sub{font-size:13px;color:var(--tx2);line-height:1.65;margin-bottom:1.75rem;max-width:520px;}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1.1rem;}
+.choice{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem .7rem;cursor:pointer;text-align:center;transition:border-color .15s,background .15s,transform .1s;user-select:none;}
+.choice:hover{border-color:var(--bdm);background:var(--sf2);}
+.choice:active{transform:scale(.97);}
+.choice.on{border:1.5px solid var(--tx);background:var(--sf2);}
+.ci{font-size:22px;color:var(--tx2);margin-bottom:5px;display:block;}
+.cl{font-size:12px;font-weight:500;color:var(--tx);}
+.cs{font-size:10px;color:var(--tx3);margin-top:2px;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:.7rem;}
+.card-loan{border-left:3px solid var(--loan);}
+.card-cash{border-left:3px solid var(--cash);}
+.csec{border-top:1px solid var(--bd);margin-top:.9rem;padding-top:.9rem;}
+.sec-lbl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);margin-bottom:.6rem;}
+.fr{display:flex;flex-direction:column;gap:4px;margin-bottom:.85rem;}
+.fr:last-child{margin-bottom:0;}
+.fr label{font-size:12px;color:var(--tx2);}
+.fr input,.fr select{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:8px 10px;font-size:14px;color:var(--tx);font-family:var(--f);width:100%;transition:border-color .15s;-webkit-appearance:none;}
+.fr input:focus,.fr select:focus{outline:none;border-color:var(--bds);}
+.fh{font-size:10px;color:var(--tx3);line-height:1.45;}
+.fr select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer;}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;}
+.tg{display:flex;border:1px solid var(--bdm);border-radius:var(--rs);overflow:hidden;margin-bottom:.5rem;}
+.tgo{flex:1;padding:7px 8px;font-size:12px;text-align:center;cursor:pointer;color:var(--tx2);transition:background .15s;user-select:none;font-family:var(--f);}
+.tgo:not(:last-child){border-right:1px solid var(--bdm);}
+.tgo.on{background:var(--sf3);color:var(--tx);font-weight:500;}
+.sl-row{display:flex;align-items:center;gap:12px;}
+.sl-row input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:var(--bdm);border-radius:2px;cursor:pointer;}
+.sl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--tx);cursor:pointer;transition:transform .1s;}
+.sl-row input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.sl-val{font-size:14px;font-weight:500;min-width:82px;text-align:right;}
+.exp{display:none;margin-top:.5rem;}.exp.on{display:block;}
+.exp-btn{background:none;border:none;font-size:12px;color:var(--tx3);cursor:pointer;padding:3px 0;display:inline-flex;align-items:center;gap:5px;font-family:var(--f);}
+.exp-btn:hover{color:var(--tx2);}
+.btn-row{display:flex;gap:8px;margin-top:1.75rem;flex-wrap:wrap;align-items:center;}
+.btn-p{background:var(--tx);color:var(--bg);border:none;border-radius:var(--rs);padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--f);transition:opacity .15s,transform .1s;}
+.btn-p:hover{opacity:.84;}.btn-p:active{transform:scale(.97);}
+.btn-s{background:transparent;border:1px solid var(--bdm);border-radius:var(--rs);padding:10px 15px;font-size:13px;color:var(--tx2);cursor:pointer;font-family:var(--f);display:inline-flex;align-items:center;gap:5px;transition:background .15s;}
+.btn-s:hover{background:var(--sf2);}
+.btn-ghost{background:none;border:none;font-size:12px;color:var(--tx3);cursor:pointer;padding:10px 4px;font-family:var(--f);}
+.btn-ghost:hover{color:var(--tx2);}
+.back-btn{background:none;border:none;font-size:12px;color:var(--tx3);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px;margin-bottom:1.4rem;font-family:var(--f);}
+.back-btn:hover{color:var(--tx2);}
+.pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;font-weight:500;}
+.pl{background:var(--lbg);color:var(--loan);}
+.pc{background:var(--cbg);color:var(--cash);}
+.mc{background:var(--sf2);border-radius:var(--rs);padding:.75rem .9rem;}
+.ml{font-size:11px;color:var(--tx2);margin-bottom:3px;}
+.mv{font-size:18px;font-weight:500;}
+.ms{font-size:10px;color:var(--tx3);margin-top:2px;}
+.hl-box{border-radius:var(--r);padding:1.35rem 1.5rem;margin-bottom:1.25rem;}
+.hl-loan{background:var(--lbg);border:1px solid var(--lbd);}
+.hl-cash{background:var(--cbg);border:1px solid var(--cbd);}
+.hl-ey{font-size:11px;color:var(--tx2);margin-bottom:4px;}
+.hl-num{font-size:clamp(22px,5vw,30px);font-weight:500;}
+.hl-sub{font-size:13px;color:var(--tx2);line-height:1.55;margin-top:5px;}
+.dp{color:var(--cash);font-weight:500;}
+.dn{color:#b03030;font-weight:500;}
+.tab-bar{display:flex;border-bottom:1px solid var(--bd);margin-bottom:1.25rem;overflow-x:auto;gap:0;}
+.tab{padding:8px 13px;cursor:pointer;font-size:13px;color:var(--tx2);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:var(--f);transition:color .15s;}
+.tab.on{color:var(--tx);border-bottom-color:var(--tx);font-weight:500;}
+.tp{display:none;}.tp.on{display:block;}
+.tsh{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);padding:9px 0 4px;border-bottom:1px solid var(--bd);display:flex;gap:4px;}
+.tsh-l{color:var(--loan);}.tsh-c{color:var(--cash);}
+.cr{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px;gap:4px;}
+.cr:last-child{border-bottom:none;}
+.crl{color:var(--tx2);flex:1;}
+.vpm{text-align:right;min-width:50px;font-size:11px;color:var(--tx3);}
+.vlo{text-align:right;min-width:80px;color:var(--loan);}
+.vca{text-align:right;min-width:80px;color:var(--cash);}
+.vsingle{text-align:right;min-width:80px;}
+.cr-lo{background:rgba(55,138,221,.05);}
+.cr-ca{background:rgba(29,158,117,.05);}
+.cr-tot{font-weight:500;border-top:1px solid var(--bdm)!important;padding-top:8px;}
+.tot-row{display:grid;grid-template-columns:1fr 80px 80px;border-top:1px solid var(--bdm);margin-top:10px;padding-top:8px;}
+.ibox{background:var(--sf2);border-radius:var(--rs);padding:.9rem 1.1rem;font-size:12px;color:var(--tx2);line-height:1.65;margin-top:.75rem;}
+.ibox b{color:var(--tx);font-weight:500;}
+.chw{position:relative;width:100%;height:230px;}
+.abar{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--tx2);margin-bottom:.5rem;}
+.adot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:middle;}
+.sell-card{border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:10px;}
+.slc{background:var(--lbg);border:1px solid var(--lbd);}
+.scc{background:var(--cbg);border:1px solid var(--cbd);}
+.sr{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;}
+.sk{color:var(--tx2);}.sv{font-weight:500;}
+.sdl{border-top:1px solid var(--lbd);margin:7px 0 4px;}
+.sdc{border-top:1px solid var(--cbd);margin:7px 0 4px;}
+.tr-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.tr-row label{font-size:12px;color:var(--tx2);flex:1;}
+.tr-row input{width:90px;flex-shrink:0;}
+.seg-txt{font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:.75rem;}
+@media(max-width:480px){.page{padding:1.5rem 1rem 3rem;}.step-h{font-size:19px;}.hl-num{font-size:22px;}.tot-row{grid-template-columns:1fr 70px 70px;}.vlo,.vca,.vsingle{min-width:70px;}.vpm{min-width:36px;}}
 </style>
 </head>
 <body>
 <div class="page">
+<div class="toolbar">
+  <span class="tbar-title"><i class="ti ti-car" style="font-size:18px;"></i> Bilkalkylator</span>
+  <div class="tbar-r">
+    <button class="tb" onclick="saveScenario()"><i class="ti ti-device-floppy"></i> Spara scenario</button>
+    <button class="tb" onclick="exportAll()"><i class="ti ti-download"></i> Exportera</button>
+    <label class="tb" style="cursor:pointer;"><i class="ti ti-upload"></i> Importera<input type="file" accept=".json" onchange="importJSON(event)" style="display:none;"></label>
+  </div>
+</div>
+<div class="sc-bar" id="sc-bar"></div>
 <div class="prog-wrap">
   <div class="prog-track" id="prog"></div>
   <span class="prog-lbl" id="prog-lbl">Steg 1 av 4</span>
@@ -284,46 +150,49 @@ body {
 <!-- S1 -->
 <div class="step on" id="s1">
   <div class="eyebrow">Steg 1 av 4</div>
-  <h1 class="step-title">Hur tar du dig runt idag?</h1>
-  <p class="step-sub">Välj vad du använder nu — då ser du tydligt om bil faktiskt lönar sig ekonomiskt. Hoppa gärna över om du redan bestämt dig.</p>
-  <div class="choice-grid" id="tc">
-    <div class="choice" onclick="togT('koll',this)"><span class="choice-icon"><i class="ti ti-bus"></i></span><div class="choice-lbl">Kollektivtrafik</div><div class="choice-sub">Buss, tåg, tunnelbana</div></div>
-    <div class="choice" onclick="togT('taxi',this)"><span class="choice-icon"><i class="ti ti-car"></i></span><div class="choice-lbl">Taxi / Uber</div><div class="choice-sub">Vid behov</div></div>
-    <div class="choice" onclick="togT('hyrbil',this)"><span class="choice-icon"><i class="ti ti-key"></i></span><div class="choice-lbl">Hyrbil</div><div class="choice-sub">Tidvis</div></div>
-    <div class="choice" onclick="togT('cykel',this)"><span class="choice-icon"><i class="ti ti-bike"></i></span><div class="choice-lbl">Cykel / fot</div><div class="choice-sub">Kortare sträckor</div></div>
+  <h1 class="step-h">Hur tar du dig runt idag?</h1>
+  <p class="step-sub">Välj vad du använder nu — då ser du om bil faktiskt lönar sig. Hoppa gärna över om du redan bestämt dig.</p>
+  <div class="cg" id="tc">
+    <div class="choice" onclick="togT('koll',this)"><span class="ci"><i class="ti ti-bus"></i></span><div class="cl">Kollektivtrafik</div><div class="cs">Buss, tåg, tunnelbana</div></div>
+    <div class="choice" onclick="togT('taxi',this)"><span class="ci"><i class="ti ti-car"></i></span><div class="cl">Taxi / Uber</div><div class="cs">Vid behov</div></div>
+    <div class="choice" onclick="togT('hyrbil',this)"><span class="ci"><i class="ti ti-key"></i></span><div class="cl">Hyrbil</div><div class="cs">Tidvis</div></div>
+    <div class="choice" onclick="togT('cykel',this)"><span class="ci"><i class="ti ti-bike"></i></span><div class="cl">Cykel / fot</div><div class="cs">Kortare sträckor</div></div>
   </div>
-  <div class="expandable" id="td-exp">
+  <div class="exp" id="td-exp">
     <div class="card">
       <div id="t-inputs"></div>
-      <div class="fr"><label>Total transportkostnad per månad (kr)</label><input type="number" id="tTot" value="0" placeholder="kr/mån"><div class="fh">Justeras automatiskt utifrån valen ovan — eller skriv in direkt.</div></div>
+      <div class="fr"><label>Total transportkostnad per månad (kr)</label><input type="number" id="tTot" value="0" placeholder="kr/mån"><div class="fh">Justeras automatiskt — eller ange direkt.</div></div>
     </div>
   </div>
   <div class="btn-row">
     <button class="btn-p" onclick="go(2)">Nästa <i class="ti ti-arrow-right"></i></button>
-    <button class="btn-ghost" onclick="skipTr()">Hoppa över det här steget</button>
+    <button class="btn-ghost" onclick="go(2)">Hoppa över</button>
   </div>
 </div>
 
 <!-- S2 -->
 <div class="step" id="s2">
   <div class="eyebrow">Steg 2 av 4</div>
-  <h1 class="step-title">Vilken bil funderar du på?</h1>
-  <p class="step-sub">Välj biltyp — schabloner för förbrukning, värdeminskning och skatt fylls i automatiskt. Du kan justera detaljer om du vill.</p>
-  <div class="fr"><label>Ungefärligt inköpspris (kr)</label><input type="number" id="cp" value="300000" step="10000" oninput="updSchema()"></div>
-  <div class="choice-grid" id="ct">
-    <div class="choice on" onclick="setCT('bb',this)"><span class="choice-icon"><i class="ti ti-gas-station"></i></span><div class="choice-lbl">Begagnad bensin</div><div class="choice-sub">Vanligast</div></div>
-    <div class="choice" onclick="setCT('nb',this)"><span class="choice-icon"><i class="ti ti-sparkles"></i></span><div class="choice-lbl">Ny bensin/diesel</div><div class="choice-sub">Ny bil</div></div>
-    <div class="choice" onclick="setCT('el',this)"><span class="choice-icon"><i class="ti ti-bolt"></i></span><div class="choice-lbl">Elbil</div><div class="choice-sub">Ny eller begagnad</div></div>
-    <div class="choice" onclick="setCT('hy',this)"><span class="choice-icon"><i class="ti ti-leaf"></i></span><div class="choice-lbl">Laddhybrid</div><div class="choice-sub">Bäst av två</div></div>
+  <h1 class="step-h">Vilken bil funderar du på?</h1>
+  <p class="step-sub">Välj biltyp för schabloner — alla värden kan justeras fritt.</p>
+  <div class="fr"><label>Inköpspris (kr)</label><input type="number" id="cp" value="300000" step="10000" oninput="updSchema()"></div>
+  <div class="cg" id="ct">
+    <div class="choice on" onclick="setCT('bb',this)"><span class="ci"><i class="ti ti-gas-station"></i></span><div class="cl">Begagnad bensin</div><div class="cs">Vanligast</div></div>
+    <div class="choice" onclick="setCT('nb',this)"><span class="ci"><i class="ti ti-sparkles"></i></span><div class="cl">Ny bensin/diesel</div><div class="cs">Ny bil</div></div>
+    <div class="choice" onclick="setCT('el',this)"><span class="ci"><i class="ti ti-bolt"></i></span><div class="cl">Elbil</div><div class="cs">Ny eller begagnad</div></div>
+    <div class="choice" onclick="setCT('hy',this)"><span class="ci"><i class="ti ti-leaf"></i></span><div class="cl">Laddhybrid</div><div class="cs">Bäst av två</div></div>
   </div>
-  <button class="expand-btn" onclick="togExp('ce')"><i class="ti ti-adjustments-horizontal" style="font-size:14px;"></i> Justera detaljer</button>
-  <div class="expandable" id="ce">
-    <div class="card" style="margin-top:.5rem;">
+  <div class="card">
+    <div class="sec-lbl">Drivmedel</div>
+    <div class="g2">
+      <div class="fr"><label>Förbrukning</label><input type="number" id="cons" value="0.7" step="0.05" oninput="calc()"><div class="fh" id="cHint">l/mil</div></div>
+      <div class="fr"><label id="fpLbl">Bränslepris (kr/l)</label><input type="number" id="fp" value="20" step="0.5" oninput="calc()"></div>
+    </div>
+    <div class="csec">
+      <div class="sec-lbl">Värdeminskning &amp; skatt</div>
       <div class="g2">
-        <div class="fr"><label>Förbrukning</label><input type="number" id="cons" value="0.7" step="0.05"><div class="fh" id="cHint">l/mil</div></div>
-        <div class="fr"><label id="fpLbl">Bränslepris (kr/l)</label><input type="number" id="fp" value="20" step="0.5"></div>
-        <div class="fr"><label>Värdeminskning %/år av restvärde</label><input type="number" id="depr" value="12" step="1" min="5" max="35"><div class="fh">Begagnad ~10–13 %, ny ~15–20 %</div></div>
-        <div class="fr"><label>Fordonsskatt (kr/år)</label><input type="number" id="vtax" value="1500" step="100"></div>
+        <div class="fr"><label>Värdeminskning per år (% av återstående värde)</label><input type="number" id="depr" value="12" step="1" min="3" max="40" oninput="calc()"><div class="fh">Ny bil ~15–20 %. Begagnad ~8–13 %. Exponentiell — stor i början, avtar sedan.</div></div>
+        <div class="fr"><label>Fordonsskatt (kr/år)</label><input type="number" id="vtax" value="1500" step="100" oninput="calc()"><div class="fh">Hittas på Transportstyrelsens webbplats för din bil.</div></div>
       </div>
     </div>
   </div>
@@ -336,34 +205,42 @@ body {
 <!-- S3 -->
 <div class="step" id="s3">
   <div class="eyebrow">Steg 3 av 4</div>
-  <h1 class="step-title">Hur mycket kör du?</h1>
-  <p class="step-sub">Körsträckan styr bränsle, försäkring och service. Kör du lite dominerar fasta kostnader — kör du mycket dominerar drivmedel.</p>
+  <h1 class="step-h">Hur mycket kör du?</h1>
+  <p class="step-sub">Körsträckan styr bränsle, försäkring och service direkt.</p>
   <div class="fr">
     <label>Mil per år</label>
-    <div class="sl-row">
-      <input type="range" id="milaS" min="300" max="5000" step="100" value="1500" oninput="syncM(this.value)">
-      <span class="sl-val"><span id="mOut">1 500</span> mil</span>
-    </div>
+    <div class="sl-row"><input type="range" id="milaS" min="300" max="5000" step="100" value="1500" oninput="syncM(this.value)"><span class="sl-val"><span id="mOut">1 500</span> mil</span></div>
     <div class="fh">Snitt Sverige ~1 500 mil/år &nbsp;·&nbsp; Pendlare: 2 000–3 000 mil</div>
   </div>
-  <div class="g3" id="mprev" style="margin:.75rem 0 1.25rem;"></div>
-  <div class="fr">
-    <label>Försäkringsnivå</label>
-    <select id="ins" onchange="syncM(document.getElementById('milaS').value)">
-      <option value="hel">Helförsäkring — nya och dyra bilar</option>
-      <option value="halv" selected>Halvförsäkring — vanligast för begagnade</option>
-      <option value="traf">Trafikförsäkring — minimiskydd</option>
-    </select>
-  </div>
-  <button class="expand-btn" onclick="togExp('ke')"><i class="ti ti-adjustments-horizontal" style="font-size:14px;"></i> Service och övrigt</button>
-  <div class="expandable" id="ke">
-    <div class="card" style="margin-top:.5rem;">
+  <div class="card">
+    <div class="sec-lbl">Försäkring</div>
+    <div class="tg" id="ins-tg">
+      <div class="tgo on" onclick="setInsMode('auto',this)">Beräkna från körsträcka</div>
+      <div class="tgo" onclick="setInsMode('manual',this)">Ange faktisk premie</div>
+    </div>
+    <div id="ins-auto">
+      <div class="fr"><label>Försäkringsnivå</label>
+        <select id="ins" onchange="syncM(document.getElementById('milaS').value)">
+          <option value="hel">Helförsäkring — nya och dyra bilar</option>
+          <option value="halv" selected>Halvförsäkring — vanligast för begagnade</option>
+          <option value="traf">Trafikförsäkring — minimiskydd</option>
+        </select>
+        <div class="fh">Uppskattas utifrån körsträcka och nivå. Helförsäkring ~15–25 kr/mil, halv ~8–13 kr/mil, trafik ~4–7 kr/mil.</div>
+      </div>
+      <div class="fr"><label>Beräknad premie</label><input type="text" id="ins-prev" disabled style="color:var(--tx3);"></div>
+    </div>
+    <div id="ins-manual" style="display:none;">
+      <div class="fr"><label>Din faktiska försäkringspremie (kr/år)</label><input type="number" id="ins-kr" value="9000" step="500" oninput="calc()"><div class="fh">Hämta exakt belopp från ditt försäkringsbesked.</div></div>
+    </div>
+    <div class="csec">
+      <div class="sec-lbl">Service, däck &amp; övrigt</div>
       <div class="g2">
-        <div class="fr"><label>Service & däck (kr/mil)</label><input type="number" id="spm" value="1.5" step="0.25" oninput="syncM(document.getElementById('milaS').value)"><div class="fh">Typiskt 1–3 kr/mil</div></div>
-        <div class="fr"><label>Parkering & övrigt (kr/år)</label><input type="number" id="oth" value="3000" step="500"></div>
+        <div class="fr"><label>Service &amp; däck (kr/mil)</label><input type="number" id="spm" value="1.5" step="0.25" oninput="calc()"><div class="fh">Typiskt 1–3 kr/mil inkl. däckbyte.</div></div>
+        <div class="fr"><label>Parkering &amp; övrigt (kr/år)</label><input type="number" id="oth" value="3000" step="500" oninput="calc()"><div class="fh">Parkeringstillstånd, biltvätt, utrustning m.m.</div></div>
       </div>
     </div>
   </div>
+  <div class="g3" id="mprev" style="margin:.5rem 0 1rem;"></div>
   <div class="btn-row">
     <button class="btn-p" onclick="go(4)">Nästa <i class="ti ti-arrow-right"></i></button>
     <button class="btn-s" onclick="go(2)"><i class="ti ti-arrow-left"></i> Tillbaka</button>
@@ -373,28 +250,30 @@ body {
 <!-- S4 -->
 <div class="step" id="s4">
   <div class="eyebrow">Steg 4 av 4</div>
-  <h1 class="step-title">Hur vill du finansiera?</h1>
-  <p class="step-sub">Vi räknar på båda alternativen. Kontant verkar gratis — men de pengar som låses i bilen slutar växa på börsen.</p>
+  <h1 class="step-h">Hur vill du finansiera?</h1>
+  <p class="step-sub">Vi räknar på båda. Kontant verkar gratis — men pengarna slutar växa på börsen.</p>
   <div class="g2">
     <div class="card card-loan">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:.9rem;"><span class="pill pl">Lån</span></div>
-      <div class="fr"><label>Kontantinsats (kr)</label><input type="number" id="dp" value="60000" step="5000" oninput="calc()"><div class="fh">Minst 15 % av köpesumman</div></div>
-      <div class="fr"><label>Ränta (%/år)</label><input type="number" id="lr" value="6.5" step="0.1" oninput="calc()"><div class="fh">Billån: 5–9 %. Blancolån: 8–14 %.</div></div>
+      <div class="fr"><label>Kontantinsats (kr)</label><input type="number" id="dp" value="60000" step="5000" oninput="calc()"><div class="fh">Minst 15 % av köpesumman.</div></div>
+      <div class="fr"><label>Nominell ränta (%/år)</label><input type="number" id="lr" value="6.5" step="0.1" oninput="calc()"><div class="fh">Billån: 5–9 %. Blancolån: 8–14 %.</div></div>
       <div class="fr"><label>Lånetid (år)</label><input type="number" id="ly" value="5" min="1" max="10" oninput="calc()"></div>
-      <div class="fr"><label>Ränteavdrag (%)</label><input type="number" id="td" value="30" min="0" max="30" oninput="calc()"><div class="fh">Sverige: 30 % av räntekostnaden</div></div>
-    </div>
-    <div class="card card-cash">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:.9rem;"><span class="pill pc">Kontant / ISK</span></div>
-      <div class="fr"><label>Förväntad avkastning (%/år)</label><input type="number" id="sr" value="7" step="0.5" oninput="calc()"><div class="fh">Historisk globalfond ~7–9 %/år</div></div>
-      <div class="fr"><label>ISK-schablonskatt (%/år av kapital)</label><input type="number" id="it" value="0.375" step="0.05" oninput="calc()"><div class="fh">2024: ~0,375 %</div></div>
-      <div class="fr"><label>Kontantinsatsen placeras på</label>
-        <select id="lsr" onchange="calc()">
-          <option value="0">Räntefritt</option>
+      <div class="fr"><label>Ränteavdrag (%)</label><input type="number" id="td" value="30" min="0" max="30" oninput="calc()"><div class="fh">Sverige: 30 % av räntekostnaden (upp till 100 000 kr/år).</div></div>
+      <div class="csec">
+        <div class="sec-lbl">Kontantinsatsen placeras på</div>
+        <div class="fr"><select id="lsr" onchange="calc()">
+          <option value="0">Räntefritt konto</option>
           <option value="0.02">Sparkonto ~2 %</option>
           <option value="0.04" selected>ISK/KF ~4 %</option>
           <option value="0.06">Globalfond ~6 %</option>
-        </select>
+          <option value="0.08">Globalfond ~8 %</option>
+        </select><div class="fh">Kontantinsatsen kan fortsätta växa parallellt med lånet.</div></div>
       </div>
+    </div>
+    <div class="card card-cash">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:.9rem;"><span class="pill pc">Kontant / ISK</span></div>
+      <div class="fr"><label>Förväntad avkastning på sparkapital (%/år)</label><input type="number" id="sr" value="7" step="0.5" oninput="calc()"><div class="fh">Historisk genomsnitt globalfond: ~7–9 %/år. Osäkert framåt.</div></div>
+      <div class="fr"><label>ISK/KF-schablonskatt (%/år av kapital)</label><input type="number" id="it" value="0.375" step="0.025" oninput="calc()"><div class="fh">2024: statslåneränta (2,62 %) + 1 % &times; 30 % &asymp; 0,37 %.</div></div>
     </div>
   </div>
   <div class="btn-row">
@@ -403,7 +282,7 @@ body {
   </div>
 </div>
 
-<!-- S5 resultat -->
+<!-- S5 -->
 <div class="step" id="s5">
   <button class="back-btn" onclick="go(4)"><i class="ti ti-arrow-left"></i> Ändra indata</button>
   <div id="hl"></div>
@@ -412,6 +291,7 @@ body {
     <button class="tab" onclick="sRT('r-ann',this)">År för år</button>
     <button class="tab" onclick="sRT('r-spl',this)">Utbetalningar</button>
     <button class="tab" onclick="sRT('r-sel',this)">Säljscenario</button>
+    <button class="tab" onclick="sRT('r-sce',this)">Scenarion</button>
   </div>
   <div id="r-cmp" class="tp on"><div id="cmp"></div></div>
   <div id="r-ann" class="tp">
@@ -421,7 +301,7 @@ body {
     <div class="ibox" id="annLeg"></div>
   </div>
   <div id="r-spl" class="tp">
-    <div class="ibox" style="margin-top:0;margin-bottom:.75rem;"><b>Faktiska utbetalningar</b> — pengar som lämnar kontot: amortering, ränta, bränsle, försäkring.<br><b>Abstrakta kostnader</b> — värde som försvinner utan utbetalning: värdeminskning och (vid kontantköp) missad börsavkastning.</div>
+    <div class="ibox" style="margin:0 0 .75rem;"><b>Faktiska utbetalningar</b> — lämnar kontot: amortering, ränta, bränsle, försäkring.<br><b>Abstrakta kostnader</b> — värde som försvinner utan utbetalning: värdeminskning och missad börsavkastning.</div>
     <div class="chw" style="height:250px;"><canvas id="splC"></canvas></div>
     <div class="ibox" id="splLeg"></div>
   </div>
@@ -432,304 +312,208 @@ body {
     </div>
     <div id="selCnt"></div>
   </div>
+  <div id="r-sce" class="tp"><div id="sceCnt"></div></div>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-let gV={},gY=[],annCh,valCh,splCh;
-const insT={hel:{b:9000,pm:10},halv:{b:5500,pm:6},traf:{b:3000,pm:3}};
+let scenarios=[],activeIdx=0,gV={},gY=[],annCh,valCh,splCh,insMode='auto';
+const insT={hel:{b:9000,pm:12},halv:{b:5500,pm:7},traf:{b:3000,pm:4}};
 const ctypes={
-  bb:{c:.7,p:20,d:12,tax:1800,ch:'l/mil — bensin',fl:'Bränslepris (kr/l)',s:1.8},
-  nb:{c:.65,p:20,d:18,tax:2200,ch:'l/mil — bensin/diesel',fl:'Bränslepris (kr/l)',s:1.5},
+  bb:{c:.7,p:20,d:12,tax:1800,ch:'l/mil',fl:'Bränslepris (kr/l)',s:1.8},
+  nb:{c:.65,p:20,d:18,tax:2200,ch:'l/mil',fl:'Bränslepris (kr/l)',s:1.5},
   el:{c:2,p:2.5,d:17,tax:360,ch:'kWh/mil',fl:'Elpris (kr/kWh)',s:1.2},
-  hy:{c:.4,p:20,d:15,tax:1200,ch:'l/mil (bensindel, snitt)',fl:'Bränslepris (kr/l)',s:1.4}
+  hy:{c:.4,p:20,d:15,tax:1200,ch:'l/mil (snitt)',fl:'Bränslepris (kr/l)',s:1.4}
 };
 const tsch={koll:800,taxi:400,hyrbil:600,cykel:0};
 let aT=new Set();
-
 function fmt(n){return Math.round(n).toLocaleString('sv-SE');}
-function f1(n){return (+n).toFixed(1);}
+function f1(n){return(+n).toFixed(1);}
+function dc(){const d=window.matchMedia('(prefers-color-scheme:dark)').matches;return{gc:d?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)',tc:d?'#7a7670':'#9a9790'};}
+function sv(id,v){if(v!==undefined&&document.getElementById(id))document.getElementById(id).value=v;}
 
-function updProg(s){
-  const p=document.getElementById('prog');
-  p.innerHTML='';
-  for(let i=1;i<=4;i++){
-    const d=document.createElement('div');
-    d.className='prog-seg'+(i<s?' done':i===s?' cur':'');
-    p.appendChild(d);
-  }
-  document.getElementById('prog-lbl').textContent=s<=4?'Steg '+s+' av 4':'Resultat';
-}
-
-function go(n){
-  document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
-  document.getElementById('s'+n).classList.add('on');
-  updProg(n);
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(n===3)syncM(document.getElementById('milaS').value);
-}
-
-function togT(k,el){
-  aT.has(k)?aT.delete(k):aT.add(k);
-  document.querySelectorAll('#tc .choice').forEach(c=>{
-    const m=c.getAttribute('onclick').match(/'(\w+)'/);
-    if(m)c.classList.toggle('on',aT.has(m[1]));
+/* SCENARIOS */
+function initSc(){scenarios=[{name:'Scenario 1',data:null}];activeIdx=0;renderScBar();}
+function renderScBar(){
+  const bar=document.getElementById('sc-bar');bar.innerHTML='';
+  scenarios.forEach((sc,i)=>{
+    const chip=document.createElement('div');chip.className='sc-chip'+(i===activeIdx?' on':'');
+    chip.innerHTML='<span onclick="switchSc('+i+')" style="cursor:pointer;">'+sc.name+'</span>'+(scenarios.length>1?'<span class="sc-del" onclick="deleteSc('+i+')" title="Ta bort">&#215;</span>':'');
+    bar.appendChild(chip);
   });
-  rendTInputs();
-  document.getElementById('td-exp').classList.toggle('on',aT.size>0);
+  const btn=document.createElement('button');btn.className='sc-add';
+  btn.innerHTML='<i class="ti ti-plus" style="font-size:13px;"></i> Nytt scenario';
+  btn.onclick=newSc;bar.appendChild(btn);
 }
+function switchSc(i){if(i===activeIdx)return;saveCur();activeIdx=i;loadSc(scenarios[i].data);renderScBar();}
+function newSc(){saveCur();scenarios.push({name:'Scenario '+(scenarios.length+1),data:null});activeIdx=scenarios.length-1;loadSc(null);renderScBar();go(1);}
+function deleteSc(i){if(scenarios.length<=1)return;scenarios.splice(i,1);activeIdx=Math.min(activeIdx,scenarios.length-1);loadSc(scenarios[activeIdx].data);renderScBar();}
+function saveCur(){scenarios[activeIdx].data=readForm();}
+function saveScenario(){saveCur();const n=prompt('Namn på scenariot:',scenarios[activeIdx].name);if(n)scenarios[activeIdx].name=n;renderScBar();}
+function exportAll(){saveCur();const b=new Blob([JSON.stringify(scenarios,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bilkalkyl.json';a.click();}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(Array.isArray(d)&&d[0]&&d[0].name){scenarios=d;activeIdx=0;loadSc(scenarios[0].data);renderScBar();}else{saveCur();scenarios[activeIdx].data=d;loadSc(d);}}catch(err){alert('Kunde inte läsa filen.');}};r.readAsText(f);}
 
-function rendTInputs(){
-  const labs={koll:'Kollektivtrafik (kr/mån)',taxi:'Taxi / Uber (kr/mån)',hyrbil:'Hyrbil (kr/mån)',cykel:'Cykel & övrigt (kr/mån)'};
-  document.getElementById('t-inputs').innerHTML=[...aT].map(k=>`
-    <div class="tr-row"><label>${labs[k]}</label><input type="number" id="tr_${k}" value="${tsch[k]}" step="50" oninput="sumT()"></div>`).join('');
-  sumT();
-}
-
-function sumT(){
-  let t=0;aT.forEach(k=>{const e=document.getElementById('tr_'+k);if(e)t+=+e.value||0;});
-  document.getElementById('tTot').value=t||'';
-}
-
-function skipTr(){go(2);}
-
-function setCT(type,el){
-  document.querySelectorAll('#ct .choice').forEach(c=>c.classList.remove('on'));
-  el.classList.add('on');
-  const d=ctypes[type];
-  document.getElementById('cons').value=d.c;
-  document.getElementById('fp').value=d.p;
-  document.getElementById('depr').value=d.d;
-  document.getElementById('vtax').value=d.tax;
-  document.getElementById('spm').value=d.s;
-  document.getElementById('cHint').textContent=d.ch;
-  document.getElementById('fpLbl').textContent=d.fl;
-  updSchema();
-}
-
-function updSchema(){
-  const cp=+document.getElementById('cp').value||0;
-  const minDp=Math.ceil(cp*.15/1000)*1000;
-  if(+document.getElementById('dp').value<minDp)document.getElementById('dp').value=minDp;
-}
-
-function togExp(id){document.getElementById(id).classList.toggle('on');}
-
-function syncM(v){
-  document.getElementById('milaS').value=v;
-  document.getElementById('mOut').textContent=(+v).toLocaleString('sv-SE');
-  const mpa=+v||1500;
-  const ins=document.getElementById('ins').value;
-  const it=insT[ins];const insPY=it.b+it.pm*mpa;
-  const cons=+document.getElementById('cons').value||0;
-  const fp2=+document.getElementById('fp').value||0;
-  const spm=+document.getElementById('spm').value||0;
-  document.getElementById('mprev').innerHTML=`
-    <div class="mc"><p class="ml">Bränsle / el per år</p><p class="mv">${fmt((cons*fp2)*mpa)} kr</p><p class="ms">${f1(cons*fp2)} kr/mil</p></div>
-    <div class="mc"><p class="ml">Försäkring (est.)</p><p class="mv">${fmt(insPY)} kr/år</p></div>
-    <div class="mc"><p class="ml">Service & däck per år</p><p class="mv">${fmt(spm*mpa)} kr</p><p class="ms">${f1(spm)} kr/mil</p></div>`;
-}
-
-function getV(){
+/* FORM READ */
+function readForm(){
   const mpa=+document.getElementById('milaS').value||1500;
-  const cp=+document.getElementById('cp').value||0;
   const ins=document.getElementById('ins').value;
   const it2=insT[ins];
-  const cons=+document.getElementById('cons').value||0;
-  const fp2=+document.getElementById('fp').value||0;
-  return{mpa,cp,cy:10,deprRate:+document.getElementById('depr').value/100,cons,fp:fp2,fuelPM:cons*fp2,
-    insPY:it2.b+it2.pm*mpa,spm:+document.getElementById('spm').value||0,
-    vtax:+document.getElementById('vtax').value||0,oth:+document.getElementById('oth').value||0,
-    dp:+document.getElementById('dp').value||0,lr:+document.getElementById('lr').value/100,
-    ly:+document.getElementById('ly').value||5,td:+document.getElementById('td').value/100,
-    lsr:+document.getElementById('lsr').value,sr:+document.getElementById('sr').value/100,
-    it:+document.getElementById('it').value/100,tMon:+document.getElementById('tTot').value||0};
+  const insPY=insMode==='manual'?(+document.getElementById('ins-kr').value||0):(it2.b+it2.pm*mpa);
+  return{mpa,cp:+document.getElementById('cp').value||0,
+    deprRate:+document.getElementById('depr').value/100,
+    cons:+document.getElementById('cons').value||0,fp:+document.getElementById('fp').value||0,
+    insMode,insLevel:ins,insKr:+document.getElementById('ins-kr').value||0,insPY,
+    spm:+document.getElementById('spm').value||0,vtax:+document.getElementById('vtax').value||0,
+    oth:+document.getElementById('oth').value||0,dp:+document.getElementById('dp').value||0,
+    lr:+document.getElementById('lr').value/100,ly:+document.getElementById('ly').value||5,
+    td:+document.getElementById('td').value/100,lsr:+document.getElementById('lsr').value,
+    sr:+document.getElementById('sr').value/100,it:+document.getElementById('it').value/100,
+    tMon:+document.getElementById('tTot').value||0,aT:[...aT],
+    ctT:document.querySelector('#ct .choice.on')?.getAttribute('onclick')?.match(/'(\w+)'/)?.[1]||'bb'};
 }
 
+/* FORM LOAD */
+function loadSc(d){
+  if(!d){sv('milaS',1500);document.getElementById('mOut').textContent='1 500';sv('cp',300000);sv('depr',12);sv('cons',.7);sv('fp',20);document.getElementById('ins').value='halv';sv('ins-kr',9000);sv('spm',1.5);sv('vtax',1500);sv('oth',3000);sv('dp',60000);sv('lr',6.5);sv('ly',5);sv('td',30);document.getElementById('lsr').value=.04;sv('sr',7);sv('it',.375);sv('tTot',0);aT=new Set();document.querySelectorAll('#tc .choice').forEach(c=>c.classList.remove('on'));document.getElementById('td-exp').classList.remove('on');insMode='auto';document.querySelectorAll('#ins-tg .tgo').forEach((t,i)=>t.classList.toggle('on',i===0));document.getElementById('ins-auto').style.display='';document.getElementById('ins-manual').style.display='none';document.querySelectorAll('#ct .choice').forEach((c,i)=>c.classList.toggle('on',i===0));document.getElementById('cHint').textContent='l/mil';document.getElementById('fpLbl').textContent='Bränslepris (kr/l)';syncM(1500);return;}
+  sv('milaS',d.mpa);document.getElementById('mOut').textContent=(d.mpa||1500).toLocaleString('sv-SE');
+  sv('cp',d.cp);sv('depr',d.deprRate?d.deprRate*100:12);sv('cons',d.cons);sv('fp',d.fp);
+  if(d.insLevel)document.getElementById('ins').value=d.insLevel;
+  sv('ins-kr',d.insKr);
+  insMode=d.insMode||'auto';
+  const isM=insMode==='manual';
+  document.querySelectorAll('#ins-tg .tgo').forEach((t,i)=>t.classList.toggle('on',isM?i===1:i===0));
+  document.getElementById('ins-auto').style.display=isM?'none':'';
+  document.getElementById('ins-manual').style.display=isM?'':'none';
+  sv('spm',d.spm);sv('vtax',d.vtax);sv('oth',d.oth);sv('dp',d.dp);
+  sv('lr',d.lr?d.lr*100:6.5);sv('ly',d.ly);sv('td',d.td?d.td*100:30);
+  if(d.lsr!==undefined)document.getElementById('lsr').value=d.lsr;
+  sv('sr',d.sr?d.sr*100:7);sv('it',d.it?d.it*100:.375);sv('tTot',d.tMon);
+  aT=new Set(d.aT||[]);
+  document.querySelectorAll('#tc .choice').forEach(c=>{const m=c.getAttribute('onclick').match(/'(\w+)'/);if(m)c.classList.toggle('on',aT.has(m[1]));});
+  document.getElementById('td-exp').classList.toggle('on',aT.size>0);
+  if(d.ctT){document.querySelectorAll('#ct .choice').forEach(c=>{const m=c.getAttribute('onclick').match(/'(\w+)'/);if(m)c.classList.toggle('on',m[1]===d.ctT);});const ct=ctypes[d.ctT];if(ct){document.getElementById('cHint').textContent=ct.ch;document.getElementById('fpLbl').textContent=ct.fl;}}
+  syncM(d.mpa||1500);
+}
+
+/* NAV */
+function updProg(s){const p=document.getElementById('prog');p.innerHTML='';for(let i=1;i<=4;i++){const d=document.createElement('div');d.className='prog-seg'+(i<s?' done':i===s?' cur':'');p.appendChild(d);}document.getElementById('prog-lbl').textContent=s<=4?'Steg '+s+' av 4':'Resultat';}
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');updProg(n);window.scrollTo({top:0,behavior:'smooth'});if(n===3)syncM(document.getElementById('milaS').value);}
+
+/* TRANSPORT */
+function togT(k,el){aT.has(k)?aT.delete(k):aT.add(k);document.querySelectorAll('#tc .choice').forEach(c=>{const m=c.getAttribute('onclick').match(/'(\w+)'/);if(m)c.classList.toggle('on',aT.has(m[1]));});rendTI();document.getElementById('td-exp').classList.toggle('on',aT.size>0);}
+function rendTI(){const labs={koll:'Kollektivtrafik (kr/mån)',taxi:'Taxi / Uber (kr/mån)',hyrbil:'Hyrbil (kr/mån)',cykel:'Cykel & övrigt (kr/mån)'};document.getElementById('t-inputs').innerHTML=[...aT].map(k=>'<div class="tr-row"><label>'+labs[k]+'</label><input type="number" id="tr_'+k+'" value="'+tsch[k]+'" step="50" oninput="sumT()"></div>').join('');sumT();}
+function sumT(){let t=0;aT.forEach(k=>{const e=document.getElementById('tr_'+k);if(e)t+=+e.value||0;});document.getElementById('tTot').value=t||'';}
+
+/* CAR TYPE */
+function setCT(type,el){document.querySelectorAll('#ct .choice').forEach(c=>c.classList.remove('on'));el.classList.add('on');const d=ctypes[type];sv('cons',d.c);sv('fp',d.p);sv('depr',d.d);sv('vtax',d.tax);sv('spm',d.s);document.getElementById('cHint').textContent=d.ch;document.getElementById('fpLbl').textContent=d.fl;updSchema();}
+function updSchema(){const cp=+document.getElementById('cp').value||0;const minDp=Math.ceil(cp*.15/1000)*1000;if(+document.getElementById('dp').value<minDp)document.getElementById('dp').value=minDp;calc();}
+
+/* INSURANCE MODE */
+function setInsMode(mode,el){insMode=mode;document.querySelectorAll('#ins-tg .tgo').forEach(t=>t.classList.remove('on'));el.classList.add('on');document.getElementById('ins-auto').style.display=mode==='manual'?'none':'';document.getElementById('ins-manual').style.display=mode==='manual'?'':'none';calc();}
+
+/* MILA */
+function syncM(v){
+  document.getElementById('milaS').value=v;document.getElementById('mOut').textContent=(+v).toLocaleString('sv-SE');
+  const mpa=+v||1500,ins=document.getElementById('ins').value,it2=insT[ins],insPY=it2.b+it2.pm*mpa;
+  document.getElementById('ins-prev').value=fmt(insPY)+' kr/år';
+  const cons=+document.getElementById('cons').value||0,fp2=+document.getElementById('fp').value||0,spm=+document.getElementById('spm').value||0;
+  const actIns=insMode==='manual'?(+document.getElementById('ins-kr').value||0):insPY;
+  document.getElementById('mprev').innerHTML='<div class="mc"><p class="ml">Bränsle / el per år</p><p class="mv">'+fmt((cons*fp2)*mpa)+' kr</p><p class="ms">'+f1(cons*fp2)+' kr/mil</p></div><div class="mc"><p class="ml">Försäkring ('+(insMode==='manual'?'manuell':'est.')+')</p><p class="mv">'+fmt(actIns)+' kr/år</p></div><div class="mc"><p class="ml">Service &amp; däck per år</p><p class="mv">'+fmt(spm*mpa)+' kr</p><p class="ms">'+f1(spm)+' kr/mil</p></div>';
+  calc();
+}
+
+/* CALC */
+function getV(){
+  const mpa=+document.getElementById('milaS').value||1500,cp=+document.getElementById('cp').value||0;
+  const ins=document.getElementById('ins').value,it2=insT[ins];
+  const cons=+document.getElementById('cons').value||0,fp2=+document.getElementById('fp').value||0;
+  const insPY=insMode==='manual'?(+document.getElementById('ins-kr').value||0):(it2.b+it2.pm*mpa);
+  return{mpa,cp,cy:10,deprRate:+document.getElementById('depr').value/100,cons,fp:fp2,fuelPM:cons*fp2,insPY,
+    spm:+document.getElementById('spm').value||0,vtax:+document.getElementById('vtax').value||0,
+    oth:+document.getElementById('oth').value||0,dp:+document.getElementById('dp').value||0,
+    lr:+document.getElementById('lr').value/100,ly:+document.getElementById('ly').value||5,
+    td:+document.getElementById('td').value/100,lsr:+document.getElementById('lsr').value,
+    sr:+document.getElementById('sr').value/100,it:+document.getElementById('it').value/100,
+    tMon:+document.getElementById('tTot').value||0};
+}
 function buildY(v){
   const prin=v.cp-v.dp,r=v.lr/12,n=v.ly*12;
   let mp=r>0?prin*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):n>0?prin/n:0;
   const nor=v.sr-v.it;let cv=v.cp,lb=prin;const rows=[];
   for(let y=1;y<=15;y++){
-    const da=cv*v.deprRate,cve=Math.max(0,cv-da);
-    let yi=0,yp=0;
+    const da=cv*v.deprRate,cve=Math.max(0,cv-da);let yi=0,yp=0;
     if(y<=v.ly){for(let m=0;m<12;m++){const i=lb*r;yi+=i;const pm=Math.min(mp-i,lb);yp+=pm;lb=Math.max(0,lb-pm);}}
-    const yin=yi*(1-v.td),ylp=yp+yi;
-    const fy=v.fuelPM*v.mpa,sy=v.spm*v.mpa,ry=fy+sy+v.insPY+v.vtax+v.oth;
+    const yin=yi*(1-v.td),ylp=yp+yi,fy=v.fuelPM*v.mpa,sy=v.spm*v.mpa,ry=fy+sy+v.insPY+v.vtax+v.oth;
     const oy=v.cp*Math.pow(1+nor,y)-v.cp*Math.pow(1+nor,y-1);
-    rows.push({y,cvs:cv,cve,da,yi,yin,yp,ylp,fy,sy,ry,oy,
-      lCO:(y<=v.ly?ylp:0)+ry,lAb:da,lTot:(y<=v.ly?yin:0)+ry+da,
-      cCO:ry,cAb:da+oy,cTot:ry+da+oy});
+    rows.push({y,cvs:cv,cve,da,yi,yin,yp,ylp,fy,sy,ry,oy,lCO:(y<=v.ly?ylp:0)+ry,lAb:da,lTot:(y<=v.ly?yin:0)+ry+da,cCO:ry,cAb:da+oy,cTot:ry+da+oy});
     cv=cve;
   }
   return rows;
 }
-
 function calc(){gV=getV();gY=buildY(gV);}
+function showRes(){calc();saveCur();document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));document.getElementById('s5').classList.add('on');updProg(5);window.scrollTo({top:0,behavior:'smooth'});rendHL();rendCmp();}
 
-function showRes(){
-  calc();
-  document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
-  document.getElementById('s5').classList.add('on');
-  updProg(5);
-  window.scrollTo({top:0,behavior:'smooth'});
-  rendHL();rendCmp();
-}
+/* RESULT TABS */
+function sRT(id,btn){document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');btn.classList.add('on');if(id==='r-ann')rendAnn();if(id==='r-spl')rendSpl();if(id==='r-sel')updSell();if(id==='r-sce')rendSce();}
 
-function sRT(id,btn){
-  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  document.getElementById(id).classList.add('on');btn.classList.add('on');
-  if(id==='r-ann')rendAnn();
-  if(id==='r-spl')rendSpl();
-  if(id==='r-sel')updSell();
-}
-
-function dc(){
-  const dark=window.matchMedia('(prefers-color-scheme:dark)').matches;
-  return{gc:dark?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)',tc:dark?'#7a7670':'#9a9790'};
-}
-
+/* HEADLINE */
 function rendHL(){
-  const v=gV,r=gY,cy=v.cy;
-  const lT=r.slice(0,cy).reduce((s,x)=>s+x.lTot,0),cT=r.slice(0,cy).reduce((s,x)=>s+x.cTot,0);
-  const lPM=lT/cy/12,cPM=cT/cy/12,cheapPM=Math.min(lPM,cPM),lW=lT<cT;
-  const tMon=v.tMon,hasTr=tMon>0;
-  const delta=cheapPM-tMon;
-  let trLine='';
-  if(hasTr)trLine=delta>0
-    ?`<div style="margin-top:9px;font-size:13px;"><span class="delta-n">+${fmt(delta)} kr/mån mer</span> än din nuvarande transport på ${fmt(tMon)} kr/mån.</div>`
-    :`<div style="margin-top:9px;font-size:13px;"><span class="delta-p">${fmt(Math.abs(delta))} kr/mån billigare</span> än din nuvarande transport på ${fmt(tMon)} kr/mån.</div>`;
-  document.getElementById('hl').innerHTML=`<div class="hl-box ${lW?'hl-loan':'hl-cash'}">
-    <div class="hl-eyebrow">Ungefärlig kostnad att äga bil — snitt 10 år, allt inkluderat</div>
-    <div class="hl-num">${fmt(cheapPM)} kr/mån</div>
-    <div class="hl-sub">Inkluderar värdeminskning, bränsle, försäkring, service och finansiering. De första åren är dyrare — de sista billigare.</div>
-    ${trLine}
-    <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;">
-      <span><span class="pill pl" style="margin-right:4px;">Lån</span><b>${fmt(lPM)} kr/mån</b></span>
-      <span><span class="pill pc" style="margin-right:4px;">Kontant</span><b>${fmt(cPM)} kr/mån</b> <span style="color:var(--text-3);">inkl. missad börsavkastning</span></span>
-    </div>
-  </div>`;
+  const v=gV,r=gY,cy=v.cy,lT=r.slice(0,cy).reduce((s,x)=>s+x.lTot,0),cT=r.slice(0,cy).reduce((s,x)=>s+x.cTot,0);
+  const lPM=lT/cy/12,cPM=cT/cy/12,cheapPM=Math.min(lPM,cPM),lW=lT<cT,tMon=v.tMon,hasTr=tMon>0,delta=cheapPM-tMon;
+  let trLine='';if(hasTr)trLine=delta>0?'<div style="margin-top:9px;font-size:13px;"><span class="dn">+'+fmt(delta)+' kr/mån mer</span> än din nuvarande transport på '+fmt(tMon)+' kr/mån.</div>':'<div style="margin-top:9px;font-size:13px;"><span class="dp">'+fmt(Math.abs(delta))+' kr/mån billigare</span> än din nuvarande transport på '+fmt(tMon)+' kr/mån.</div>';
+  document.getElementById('hl').innerHTML='<div class="hl-box '+(lW?'hl-loan':'hl-cash')+'"><div class="hl-ey">Ungefärlig kostnad att äga bil — snitt 10 år, allt inkluderat</div><div class="hl-num">'+fmt(cheapPM)+' kr/mån</div><div class="hl-sub">Inkluderar värdeminskning, bränsle, försäkring, service och finansiering. De första åren är dyrare — de sista billigare.</div>'+trLine+'<div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;"><span><span class="pill pl" style="margin-right:4px;">Lån</span><b>'+fmt(lPM)+' kr/mån</b></span><span><span class="pill pc" style="margin-right:4px;">Kontant</span><b>'+fmt(cPM)+' kr/mån</b> <span style="color:var(--tx3);">inkl. missad börsavkastning</span></span></div></div>';
 }
 
+/* COMPARISON */
 function rendCmp(){
   const v=gV,r=gY,cy=v.cy,tm=v.mpa*cy;
-  const lT=r.slice(0,cy).reduce((s,x)=>s+x.lTot,0),cT=r.slice(0,cy).reduce((s,x)=>s+x.cTot,0);
-  const lW=lT<cT,diff=Math.abs(lT-cT);
-  const sD=r.slice(0,cy).reduce((s,x)=>s+x.da,0);
-  const sF=r.slice(0,cy).reduce((s,x)=>s+x.fy,0);
-  const sS=r.slice(0,cy).reduce((s,x)=>s+x.sy,0);
-  const sI=v.insPY*cy,sTx=(v.vtax+v.oth)*cy,sTot=sD+sF+sS+sI+sTx;
-  const lIG=r.slice(0,cy).reduce((s,x)=>s+x.yi,0);
-  const lTB=r.slice(0,cy).reduce((s,x)=>s+x.yi*v.td,0);
-  const lIN=lIG-lTB,cOp=r.slice(0,cy).reduce((s,x)=>s+x.oy,0);
-  document.getElementById('cmp').innerHTML=`
-<div class="g3" style="margin-bottom:1rem;">
-  <div class="mc"><p class="ml">Gemensamma kostnader</p><p class="mv">${fmt(sTot)} kr</p><p class="ms">10 år, oavsett finansiering</p></div>
-  <div class="mc"><p class="ml">Lånekostnad (netto)</p><p class="mv" style="color:var(--accent-loan);">${fmt(lIN)} kr</p><p class="ms">ränta efter ränteavdrag</p></div>
-  <div class="mc"><p class="ml">Alternativkostnad</p><p class="mv" style="color:var(--accent-cash);">${fmt(cOp)} kr</p><p class="ms">missad börsavkastning</p></div>
-</div>
-<div class="card">
-  <div class="stitle"><span style="flex:1;">Gemensamma kostnader — samma oavsett finansiering</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">10 år</span></div>
-  ${[['Värdeminskning',sD,true],['Bränsle / el',sF,false],['Service & däck',sS,false],['Försäkring',sI,false],['Skatt & övrigt',sTx,false]].map(([l,val,abs])=>`
-  <div class="cr"><span class="cl">${l}${abs?' <span style="font-size:9px;color:var(--text-3);">abstrakt</span>':''}</span><span class="vpm">${f1(val/tm)}</span><span class="vsingle">${fmt(val)} kr</span></div>`).join('')}
-  <div class="cr cr-tot"><span class="cl">Delsumma</span><span class="vpm">${f1(sTot/tm)}</span><span class="vsingle">${fmt(sTot)} kr</span></div>
-  <div class="stitle stitle-loan" style="margin-top:6px;"><span style="flex:1;">Lånekostnad — tillkommer vid lån</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">Lån</span></div>
-  <div class="cr cr-lo"><span class="cl">Ränta (brutto)</span><span class="vpm">${f1(lIG/tm)}</span><span class="vlo">${fmt(lIG)} kr</span></div>
-  <div class="cr cr-lo"><span class="cl">Ränteavdrag 30 % <span style="font-size:9px;color:var(--text-3);">skatteåterbäring</span></span><span class="vpm">−${f1(lTB/tm)}</span><span class="vlo">−${fmt(lTB)} kr</span></div>
-  <div class="cr cr-lo cr-tot"><span class="cl" style="color:var(--accent-loan);">Netto lånekostnad</span><span class="vpm"></span><span class="vlo" style="font-size:13px;">${fmt(lIN)} kr</span></div>
-  <div class="stitle stitle-cash" style="margin-top:6px;"><span style="flex:1;">Alternativkostnad — tillkommer vid kontantköp</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">Kontant</span></div>
-  <div class="cr cr-ca"><span class="cl">Missad börsavkastning <span style="font-size:9px;color:var(--text-3);">abstrakt</span></span><span class="vpm">${f1(cOp/tm)}</span><span class="vca">${fmt(cOp)} kr</span></div>
-  <div class="cr cr-ca cr-tot"><span class="cl" style="color:var(--accent-cash);">Netto alternativkostnad</span><span class="vpm"></span><span class="vca" style="font-size:13px;">${fmt(cOp)} kr</span></div>
-  <div class="total-row" style="margin-top:10px;padding-top:8px;">
-    <span style="font-size:12px;font-weight:500;align-self:center;">Totalt 10 år</span>
-    <span style="text-align:right;font-size:14px;font-weight:500;color:var(--accent-loan);align-self:center;">${fmt(lT)} kr</span>
-    <span style="text-align:right;font-size:14px;font-weight:500;color:var(--accent-cash);align-self:center;">${fmt(cT)} kr</span>
-  </div>
-  <div class="total-row" style="padding-top:3px;">
-    <span style="font-size:11px;color:var(--text-2);">Per månad (snitt)</span>
-    <span style="text-align:right;font-size:11px;color:var(--accent-loan);">${fmt(lT/cy/12)} kr/mån</span>
-    <span style="text-align:right;font-size:11px;color:var(--accent-cash);">${fmt(cT/cy/12)} kr/mån</span>
-  </div>
-</div>
-<div class="ibox">Gemensamma kostnader är <b>${fmt(sTot)} kr</b> oavsett finansiering. Frågan är om du lägger till <b style="color:var(--accent-loan);">ränta (${fmt(lIN)} kr netto)</b> eller accepterar <b style="color:var(--accent-cash);">missad börsavkastning (${fmt(cOp)} kr)</b>. ${lW?`Vid ${(v.sr*100).toFixed(0)} % börsavkastning är <b>lånet billigare</b> med ${fmt(diff)} kr totalt.`:`Vid ${(v.sr*100).toFixed(0)} % börsavkastning är <b>kontantköpet billigare</b> med ${fmt(diff)} kr totalt.`}</div>`;
+  const lT=r.slice(0,cy).reduce((s,x)=>s+x.lTot,0),cT=r.slice(0,cy).reduce((s,x)=>s+x.cTot,0),lW=lT<cT,diff=Math.abs(lT-cT);
+  const sD=r.slice(0,cy).reduce((s,x)=>s+x.da,0),sF=r.slice(0,cy).reduce((s,x)=>s+x.fy,0),sS=r.slice(0,cy).reduce((s,x)=>s+x.sy,0),sI=v.insPY*cy,sTx=(v.vtax+v.oth)*cy,sTot=sD+sF+sS+sI+sTx;
+  const lIG=r.slice(0,cy).reduce((s,x)=>s+x.yi,0),lTB=r.slice(0,cy).reduce((s,x)=>s+x.yi*v.td,0),lIN=lIG-lTB,cOp=r.slice(0,cy).reduce((s,x)=>s+x.oy,0);
+  document.getElementById('cmp').innerHTML='<div class="g3" style="margin-bottom:1rem;"><div class="mc"><p class="ml">Gemensamma kostnader</p><p class="mv">'+fmt(sTot)+' kr</p><p class="ms">10 år, oavsett finansiering</p></div><div class="mc"><p class="ml">Lånekostnad (netto)</p><p class="mv" style="color:var(--loan);">'+fmt(lIN)+' kr</p><p class="ms">ränta efter ränteavdrag</p></div><div class="mc"><p class="ml">Alternativkostnad</p><p class="mv" style="color:var(--cash);">'+fmt(cOp)+' kr</p><p class="ms">missad börsavkastning</p></div></div><div class="card"><div class="tsh"><span style="flex:1;">Gemensamma kostnader — samma oavsett finansiering</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">10 år</span></div>'+[['Värdeminskning (exp.)',sD,true],['Bränsle / el',sF,false],['Service & däck',sS,false],['Försäkring',sI,false],['Skatt & övrigt',sTx,false]].map(([l,val,abs])=>'<div class="cr"><span class="crl">'+l+(abs?' <span style="font-size:9px;color:var(--tx3);">abstrakt</span>':'')+'</span><span class="vpm">'+f1(val/tm)+'</span><span class="vsingle">'+fmt(val)+' kr</span></div>').join('')+'<div class="cr cr-tot"><span class="crl">Delsumma gemensamt</span><span class="vpm">'+f1(sTot/tm)+'</span><span class="vsingle">'+fmt(sTot)+' kr</span></div><div class="tsh tsh-l" style="margin-top:6px;"><span style="flex:1;">Lånekostnad — tillkommer vid lån</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">Lån</span></div><div class="cr cr-lo"><span class="crl">Ränta (brutto)</span><span class="vpm">'+f1(lIG/tm)+'</span><span class="vlo">'+fmt(lIG)+' kr</span></div><div class="cr cr-lo"><span class="crl">Ränteavdrag '+(v.td*100).toFixed(0)+' % <span style="font-size:9px;color:var(--tx3);">skatteåterbäring</span></span><span class="vpm">&#8722;'+f1(lTB/tm)+'</span><span class="vlo">&#8722;'+fmt(lTB)+' kr</span></div><div class="cr cr-lo cr-tot"><span class="crl" style="color:var(--loan);">Netto lånekostnad</span><span class="vpm"></span><span class="vlo" style="font-size:13px;">'+fmt(lIN)+' kr</span></div><div class="tsh tsh-c" style="margin-top:6px;"><span style="flex:1;">Alternativkostnad — tillkommer vid kontantköp</span><span style="min-width:48px;text-align:right;">kr/mil</span><span style="min-width:78px;text-align:right;">Kontant</span></div><div class="cr cr-ca"><span class="crl">Missad börsavkastning <span style="font-size:9px;color:var(--tx3);">abstrakt</span></span><span class="vpm">'+f1(cOp/tm)+'</span><span class="vca">'+fmt(cOp)+' kr</span></div><div class="cr cr-ca cr-tot"><span class="crl" style="color:var(--cash);">Netto alternativkostnad</span><span class="vpm"></span><span class="vca" style="font-size:13px;">'+fmt(cOp)+' kr</span></div><div class="tot-row"><span style="font-size:12px;font-weight:500;align-self:center;">Totalt 10 år</span><span style="text-align:right;font-size:14px;font-weight:500;color:var(--loan);align-self:center;">'+fmt(lT)+' kr</span><span style="text-align:right;font-size:14px;font-weight:500;color:var(--cash);align-self:center;">'+fmt(cT)+' kr</span></div><div class="tot-row" style="border-top:none;padding-top:3px;margin-top:0;"><span style="font-size:11px;color:var(--tx2);">Per månad (snitt)</span><span style="text-align:right;font-size:11px;color:var(--loan);">'+fmt(lT/cy/12)+' kr/mån</span><span style="text-align:right;font-size:11px;color:var(--cash);">'+fmt(cT/cy/12)+' kr/mån</span></div></div><div class="ibox">Gemensamma kostnader är <b>'+fmt(sTot)+' kr</b> oavsett finansiering. Frågan är om du lägger till <b style="color:var(--loan);">ränta ('+fmt(lIN)+' kr netto)</b> eller accepterar <b style="color:var(--cash);">missad börsavkastning ('+fmt(cOp)+' kr)</b>. '+(lW?'Vid '+(v.sr*100).toFixed(0)+' % börsavkastning är <b>lånet billigare</b> med '+fmt(diff)+' kr.':'Vid '+(v.sr*100).toFixed(0)+' % börsavkastning är <b>kontantköpet billigare</b> med '+fmt(diff)+' kr.')+'</div>';
 }
 
+/* ANNUAL */
 function rendAnn(){
-  const v=gV,r=gY,cy=v.cy,{gc,tc}=dc();
-  const lbs=r.slice(0,cy).map(x=>'År '+x.y);
-  document.getElementById('segTxt').innerHTML=`Varje stapel visar vad bilen kostar <em>det specifika året</em>. Värdeminskning är störst år 1–2 och avtar sedan — räntan försvinner efter år ${v.ly}. ${v.ly<cy?`<b>År ${v.ly+1}–${cy}:</b> bara drift och avtagande värdeminskning.`:''}`;
+  const v=gV,r=gY,cy=v.cy,{gc,tc}=dc(),lbs=r.slice(0,cy).map(x=>'År '+x.y);
+  document.getElementById('segTxt').innerHTML='Varje stapel visar vad bilen kostar <em>det specifika året</em>. Värdeminskning är störst år 1–2 och avtar. Räntan försvinner efter år '+v.ly+'.'+(v.ly<cy?' <b>År '+(v.ly+1)+'–'+cy+':</b> bara drift och värdeminskning.':'');
   if(annCh)annCh.destroy();
-  annCh=new Chart(document.getElementById('annC').getContext('2d'),{type:'bar',data:{labels:lbs,datasets:[
-    {label:'Värdeminskning',data:r.slice(0,cy).map(x=>x.da),backgroundColor:'rgba(186,117,23,0.8)',stack:'s'},
-    {label:'Ränta (netto)',data:r.slice(0,cy).map(x=>x.yin),backgroundColor:'rgba(55,138,221,0.8)',stack:'s'},
-    {label:'Drift',data:r.slice(0,cy).map(x=>x.ry),backgroundColor:'rgba(136,135,128,0.55)',stack:'s'},
-  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw)} kr`}}},scales:{x:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11},callback:n=>fmt(n)+' kr'}}}}});
-  document.getElementById('annLeg').innerHTML=`<div class="ann-bar"><span><span class="adot" style="background:rgba(186,117,23,0.8)"></span>Värdeminskning — avtar exponentiellt</span><span><span class="adot" style="background:rgba(55,138,221,0.8)"></span>Ränta (netto) — försvinner efter år ${v.ly}</span><span><span class="adot" style="background:rgba(136,135,128,0.55)"></span>Drift — bränsle, försäkring, service</span></div>`;
+  annCh=new Chart(document.getElementById('annC').getContext('2d'),{type:'bar',data:{labels:lbs,datasets:[{label:'Värdeminskning',data:r.slice(0,cy).map(x=>x.da),backgroundColor:'rgba(186,117,23,.8)',stack:'s'},{label:'Ränta (netto)',data:r.slice(0,cy).map(x=>x.yin),backgroundColor:'rgba(55,138,221,.8)',stack:'s'},{label:'Drift',data:r.slice(0,cy).map(x=>x.ry),backgroundColor:'rgba(136,135,128,.55)',stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw)} kr`}}},scales:{x:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11},callback:n=>fmt(n)+' kr'}}}}});
+  document.getElementById('annLeg').innerHTML='<div class="abar"><span><span class="adot" style="background:rgba(186,117,23,.8)"></span>Värdeminskning — avtar exponentiellt</span><span><span class="adot" style="background:rgba(55,138,221,.8)"></span>Ränta (netto) — försvinner efter år '+v.ly+'</span><span><span class="adot" style="background:rgba(136,135,128,.55)"></span>Drift</span></div>';
   if(valCh)valCh.destroy();
-  valCh=new Chart(document.getElementById('valC').getContext('2d'),{type:'line',data:{labels:['Nu',...lbs],datasets:[{label:'Bilens värde',data:[v.cp,...r.slice(0,cy).map(x=>x.cve)],borderColor:'#ba7517',backgroundColor:'rgba(186,117,23,0.07)',tension:.35,pointRadius:2,borderWidth:2,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Värde: ${fmt(c.raw)} kr`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:n=>fmt(n)+' kr'},min:0}}}});
+  valCh=new Chart(document.getElementById('valC').getContext('2d'),{type:'line',data:{labels:['Nu',...lbs],datasets:[{label:'Bilens värde',data:[v.cp,...r.slice(0,cy).map(x=>x.cve)],borderColor:'#ba7517',backgroundColor:'rgba(186,117,23,.07)',tension:.35,pointRadius:2,borderWidth:2,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Värde: ${fmt(c.raw)} kr`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:n=>fmt(n)+' kr'},min:0}}}});
 }
 
+/* SPLIT */
 function rendSpl(){
-  const v=gV,r=gY,cy=v.cy,{gc}=dc();
-  const lbs=r.slice(0,cy).map(x=>'År '+x.y);
+  const v=gV,r=gY,cy=v.cy,{gc}=dc(),lbs=r.slice(0,cy).map(x=>'År '+x.y);
   if(splCh)splCh.destroy();
-  splCh=new Chart(document.getElementById('splC').getContext('2d'),{type:'bar',data:{labels:lbs,datasets:[
-    {label:'Lån — utbetalningar',data:r.slice(0,cy).map(x=>x.lCO),backgroundColor:'rgba(55,138,221,0.85)',stack:'l'},
-    {label:'Lån — värdeminskning',data:r.slice(0,cy).map(x=>x.lAb),backgroundColor:'rgba(55,138,221,0.18)',stack:'l',borderColor:'#378add',borderWidth:1},
-    {label:'Kontant — utbetalningar',data:r.slice(0,cy).map(x=>x.cCO),backgroundColor:'rgba(29,158,117,0.85)',stack:'c'},
-    {label:'Kontant — abstrakt',data:r.slice(0,cy).map(x=>x.cAb),backgroundColor:'rgba(29,158,117,0.18)',stack:'c',borderColor:'#1d9e75',borderWidth:1},
-  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw)} kr`}}},scales:{x:{stacked:true,grid:{color:gc},ticks:{color:'#888',font:{size:11}}},y:{stacked:true,grid:{color:gc},ticks:{color:'#888',font:{size:11},callback:n=>fmt(n)+' kr'}}}}});
-  document.getElementById('splLeg').innerHTML=`<div class="ann-bar"><span><span class="adot" style="background:rgba(55,138,221,0.85)"></span>Lån — utbetalningar</span><span><span class="adot" style="background:rgba(55,138,221,0.18);border:1px solid #378add"></span>Lån — värdeminskning</span><span><span class="adot" style="background:rgba(29,158,117,0.85)"></span>Kontant — utbetalningar</span><span><span class="adot" style="background:rgba(29,158,117,0.18);border:1px solid #1d9e75"></span>Kontant — abstrakt</span></div>Kontantköpet har lägre faktiska utbetalningar — men de abstrakta kostnaderna kan överstiga räntekostnaden.`;
+  splCh=new Chart(document.getElementById('splC').getContext('2d'),{type:'bar',data:{labels:lbs,datasets:[{label:'Lån — utbetalningar',data:r.slice(0,cy).map(x=>x.lCO),backgroundColor:'rgba(55,138,221,.85)',stack:'l'},{label:'Lån — värdeminskning',data:r.slice(0,cy).map(x=>x.lAb),backgroundColor:'rgba(55,138,221,.18)',stack:'l',borderColor:'#378add',borderWidth:1},{label:'Kontant — utbetalningar',data:r.slice(0,cy).map(x=>x.cCO),backgroundColor:'rgba(29,158,117,.85)',stack:'c'},{label:'Kontant — abstrakt',data:r.slice(0,cy).map(x=>x.cAb),backgroundColor:'rgba(29,158,117,.18)',stack:'c',borderColor:'#1d9e75',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw)} kr`}}},scales:{x:{stacked:true,grid:{color:gc},ticks:{color:'#888',font:{size:11}}},y:{stacked:true,grid:{color:gc},ticks:{color:'#888',font:{size:11},callback:n=>fmt(n)+' kr'}}}}});
+  document.getElementById('splLeg').innerHTML='<div class="abar"><span><span class="adot" style="background:rgba(55,138,221,.85)"></span>Lån — utbetalningar</span><span><span class="adot" style="background:rgba(55,138,221,.18);border:1px solid #378add"></span>Lån — värdeminskning</span><span><span class="adot" style="background:rgba(29,158,117,.85)"></span>Kontant — utbetalningar</span><span><span class="adot" style="background:rgba(29,158,117,.18);border:1px solid #1d9e75"></span>Kontant — abstrakt</span></div>Kontantköpet har lägre faktiska utbetalningar — men de abstrakta kostnaderna kan överstiga räntekostnaden.';
 }
 
+/* SELL */
 function updSell(){
   const v=gV,r=gY,sy=+document.getElementById('sellY').value||5;
   document.getElementById('sYo').textContent=sy;
   const row=r[sy-1];if(!row)return;
-  const res=row.cve,tm=v.mpa*sy;
-  const lp=r.slice(0,sy).reduce((s,x)=>s+(x.y<=v.ly?x.ylp:0),0);
-  const ltb=r.slice(0,sy).reduce((s,x)=>s+x.yi*v.td,0);
-  const rp=r.slice(0,sy).reduce((s,x)=>s+x.ry,0);
-  const nor=v.sr-v.it,ig=v.cp*Math.pow(1+nor,sy)-v.cp;
-  const lN=v.dp+lp-ltb+rp-res,cN0=v.cp+rp-res,cN=cN0+ig;
-  document.getElementById('selCnt').innerHTML=`<div class="g2">
-<div class="sell-card sl-c">
-  <div style="font-size:12px;font-weight:500;color:var(--accent-loan);margin-bottom:8px;"><span class="pill pl" style="margin-right:5px;">Lån</span>Säljer efter ${sy} år</div>
-  <div class="sr-row"><span class="sk">Bilens värde vid försäljning</span><span class="sv2">+${fmt(res)} kr</span></div>
-  <div class="sr-row"><span class="sk">Kontantinsats</span><span class="sv2">−${fmt(v.dp)} kr</span></div>
-  <div class="sr-row"><span class="sk">Lånebetalningar</span><span class="sv2">−${fmt(lp)} kr</span></div>
-  <div class="sr-row"><span class="sk">Ränteavdrag</span><span class="sv2">+${fmt(ltb)} kr</span></div>
-  <div class="sr-row"><span class="sk">Drift</span><span class="sv2">−${fmt(rp)} kr</span></div>
-  <div class="sdiv-l"></div>
-  <div class="sr-row"><span class="sk" style="font-weight:500;">Nettokostnad</span><span class="sv2" style="color:var(--accent-loan);">${fmt(lN)} kr</span></div>
-  <div class="sr-row"><span class="sk">Per mil</span><span class="sv2">${f1(lN/tm)} kr/mil</span></div>
-</div>
-<div class="sell-card sc-c">
-  <div style="font-size:12px;font-weight:500;color:var(--accent-cash);margin-bottom:8px;"><span class="pill pc" style="margin-right:5px;">Kontant</span>Säljer efter ${sy} år</div>
-  <div class="sr-row"><span class="sk">Bilens värde vid försäljning</span><span class="sv2">+${fmt(res)} kr</span></div>
-  <div class="sr-row"><span class="sk">Inköpspris</span><span class="sv2">−${fmt(v.cp)} kr</span></div>
-  <div class="sr-row"><span class="sk">Drift</span><span class="sv2">−${fmt(rp)} kr</span></div>
-  <div class="sdiv-c"></div>
-  <div class="sr-row"><span class="sk">Nettokostnad (utan börshänsyn)</span><span class="sv2">${fmt(cN0)} kr</span></div>
-  <div class="sdiv-c"></div>
-  <div class="sr-row"><span class="sk">${fmt(v.cp)} kr i ISK/KF hade vuxit till</span><span class="sv2">${fmt(v.cp+ig)} kr</span></div>
-  <div class="sr-row"><span class="sk">Missad börsavkastning</span><span class="sv2">−${fmt(ig)} kr</span></div>
-  <div class="sdiv-c"></div>
-  <div class="sr-row"><span class="sk" style="font-weight:500;">Nettokostnad inkl. alternativkostnad</span><span class="sv2" style="color:var(--accent-cash);">${fmt(cN)} kr</span></div>
-  <div class="sr-row"><span class="sk">Per mil</span><span class="sv2">${f1(cN/tm)} kr/mil</span></div>
-</div>
-</div>
-<div class="ibox">
-${cN0<lN?`Utan börshänsyn: kontantköpet billigare med <b>${fmt(lN-cN0)} kr</b>.`:`Utan börshänsyn: lån billigare med <b>${fmt(cN0-lN)} kr</b>.`}
-${cN<lN?` Med alternativkostnad inräknad är kontantköpet ändå billigare.`:` Med missad börsavkastning (${fmt(ig)} kr) är lånealternativet billigare med <b>${fmt(cN-lN)} kr</b>.`}
-<br>Bilens värde efter ${sy} år: <b>${fmt(res)} kr</b> (${((res/v.cp)*100).toFixed(0)} % av inköpspriset).
-</div>`;
+  const res=row.cve,tm=v.mpa*sy,lp=r.slice(0,sy).reduce((s,x)=>s+(x.y<=v.ly?x.ylp:0),0),ltb=r.slice(0,sy).reduce((s,x)=>s+x.yi*v.td,0),rp=r.slice(0,sy).reduce((s,x)=>s+x.ry,0);
+  const nor=v.sr-v.it,ig=v.cp*Math.pow(1+nor,sy)-v.cp,lN=v.dp+lp-ltb+rp-res,cN0=v.cp+rp-res,cN=cN0+ig;
+  document.getElementById('selCnt').innerHTML='<div class="g2"><div class="sell-card slc"><div style="font-size:12px;font-weight:500;color:var(--loan);margin-bottom:8px;"><span class="pill pl" style="margin-right:5px;">Lån</span>Säljer efter '+sy+' år</div><div class="sr"><span class="sk">Bilens värde vid försäljning</span><span class="sv">+'+fmt(res)+' kr</span></div><div class="sr"><span class="sk">Kontantinsats</span><span class="sv">&#8722;'+fmt(v.dp)+' kr</span></div><div class="sr"><span class="sk">Lånebetalningar</span><span class="sv">&#8722;'+fmt(lp)+' kr</span></div><div class="sr"><span class="sk">Ränteavdrag</span><span class="sv">+'+fmt(ltb)+' kr</span></div><div class="sr"><span class="sk">Drift</span><span class="sv">&#8722;'+fmt(rp)+' kr</span></div><div class="sdl"></div><div class="sr"><span class="sk" style="font-weight:500;">Nettokostnad</span><span class="sv" style="color:var(--loan);">'+fmt(lN)+' kr</span></div><div class="sr"><span class="sk">Per mil ('+fmt(tm)+' mil totalt)</span><span class="sv">'+f1(lN/tm)+' kr/mil</span></div></div><div class="sell-card scc"><div style="font-size:12px;font-weight:500;color:var(--cash);margin-bottom:8px;"><span class="pill pc" style="margin-right:5px;">Kontant</span>Säljer efter '+sy+' år</div><div class="sr"><span class="sk">Bilens värde vid försäljning</span><span class="sv">+'+fmt(res)+' kr</span></div><div class="sr"><span class="sk">Inköpspris</span><span class="sv">&#8722;'+fmt(v.cp)+' kr</span></div><div class="sr"><span class="sk">Drift</span><span class="sv">&#8722;'+fmt(rp)+' kr</span></div><div class="sdc"></div><div class="sr"><span class="sk">Nettokostnad (utan börshänsyn)</span><span class="sv">'+fmt(cN0)+' kr</span></div><div class="sdc"></div><div class="sr"><span class="sk">'+fmt(v.cp)+' kr i ISK/KF hade vuxit till</span><span class="sv">'+fmt(v.cp+ig)+' kr</span></div><div class="sr"><span class="sk">Missad börsavkastning under '+sy+' år</span><span class="sv">&#8722;'+fmt(ig)+' kr</span></div><div class="sdc"></div><div class="sr"><span class="sk" style="font-weight:500;">Nettokostnad inkl. alternativkostnad</span><span class="sv" style="color:var(--cash);">'+fmt(cN)+' kr</span></div><div class="sr"><span class="sk">Per mil</span><span class="sv">'+f1(cN/tm)+' kr/mil</span></div></div></div><div class="ibox">'+(cN0<lN?'Utan börshänsyn: kontantköpet billigare med <b>'+fmt(lN-cN0)+' kr</b>.':'Utan börshänsyn: lån billigare med <b>'+fmt(cN0-lN)+' kr</b>.')+(cN<lN?' Med alternativkostnad inräknad är kontantköpet ändå billigare.':' Med missad börsavkastning ('+fmt(ig)+' kr) är <b>lånealternativet billigare med '+fmt(cN-lN)+' kr</b>.')+'<br>Bilens värde efter '+sy+' år: <b>'+fmt(res)+' kr</b> ('+((res/v.cp)*100).toFixed(0)+' % av inköpspriset).</div>';
 }
 
-updProg(1);
-syncM(1500);
+/* SCENARIO COMPARE */
+function rendSce(){
+  const cont=document.getElementById('sceCnt');
+  const cols=scenarios.filter(s=>s.data);
+  if(cols.length<2){cont.innerHTML='<div class="ibox">Spara minst två scenarion via "Spara scenario" och skapa ett nytt för att jämföra dem här.</div>';return;}
+  function vfd(d){const ins=insT[d.insLevel||'halv'];const insPY=d.insMode==='manual'?(d.insKr||0):(ins.b+ins.pm*(d.mpa||1500));return{...d,fuelPM:(d.cons||0)*(d.fp||0),insPY,cy:10};}
+  const rows=[['Inköpspris',d=>fmt(d.cp)+' kr'],['Körsträcka',d=>fmt(d.mpa)+' mil/år'],['Försäkring/år',d=>fmt(d.insPY||0)+' kr'],['Bränsle (kr/mil)',d=>f1((d.cons||0)*(d.fp||0))],['Värdeminskning %/år',d=>((d.deprRate||0)*100).toFixed(0)+' %'],null,['Lån: ränta',d=>((d.lr||0)*100).toFixed(1)+' %'],['Lån: lånetid',d=>(d.ly||0)+' år'],['Kontant: avkastning',d=>((d.sr||0)*100).toFixed(1)+' %'],null,['Totalt lån 10 år',d=>{const r=buildY(vfd(d));return fmt(r.slice(0,10).reduce((s,x)=>s+x.lTot,0))+' kr';}],['Totalt kontant 10 år',d=>{const r=buildY(vfd(d));return fmt(r.slice(0,10).reduce((s,x)=>s+x.cTot,0))+' kr';}],['Per månad lån',d=>{const r=buildY(vfd(d));return fmt(r.slice(0,10).reduce((s,x)=>s+x.lTot,0)/10/12)+' kr';}],['Per månad kontant',d=>{const r=buildY(vfd(d));return fmt(r.slice(0,10).reduce((s,x)=>s+x.cTot,0)/10/12)+' kr';}]];
+  cont.innerHTML='<div class="card"><div class="tsh" style="gap:0;"><span style="flex:1;"></span>'+cols.map(s=>'<span style="min-width:100px;text-align:right;color:var(--tx);">'+s.name+'</span>').join('')+'</div>'+rows.map(row=>{if(!row)return'<div style="border-bottom:1px solid var(--bd);height:6px;"></div>';return'<div class="cr"><span class="crl">'+row[0]+'</span>'+cols.map(s=>'<span style="min-width:100px;text-align:right;font-size:12px;">'+row[1](s.data)+'</span>').join('')+'</div>';}).join('')+'</div>';
+}
+
+updProg(1);syncM(1500);initSc();
 </script>
 </body>
 </html>
